@@ -82,3 +82,12 @@ app.get("/about",(req,res)=>{
 app.listen(3000,()=>{
     console.log("server running...");
 })
+app.get('/search',(req,res)=>{
+    console.log(req.query,"hihihi")
+    res.send("haiya")
+    
+})
+app.get('/new/:id',(req,res)=>{
+    let {id} = req.params
+    res.send(id)
+})
