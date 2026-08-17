@@ -61,6 +61,7 @@
 
 let express = require('express')
 let app = express()
+// app.use(express.json())
 
 // app.use((req,res,next)=>{
 //     console.log("middleware");
@@ -70,8 +71,9 @@ let app = express()
 //     console.log("middleware 2");
 //     next()
 // })
-app.post("/",(req,res)=>{
-    res.send("Post Server")
+app.post("/data",(req,res)=>{
+    console.log(req.body,"body")
+    res.send("Data Server")
 })
 app.get("/",(req,res)=>{
     res.send("home")
