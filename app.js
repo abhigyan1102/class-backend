@@ -439,14 +439,29 @@
 
 let express = require("express")
 let mongoose = require("mongoose")
-mongoose.connect("mongodb://127.0.0.1:27017/")
-app.use(express.json())
-
-app.post
-
-
+let User = require("./db/db")
 let app = express()
+app.use(express.json())
+mongoose.connect("mongodb://127.0.0.1:27017/db").then(()=>{
+    console.log("database started");
+    
+})
+
+app.post('/',async(req,res)=>{
+    let {name,email,password}=req.body
+    
+    let UserData = new User({
+        name,
+        email,
+        password
+    })
+        await UserData.save()
+        res.send("doneee")
+})
+
 app.listen(3000,()=>{
     console.log("server....");
     
 })
+
+//npm i bcryptjs
